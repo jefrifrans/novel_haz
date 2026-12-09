@@ -1,0 +1,96 @@
+% ============================================================================
+% preamble.tex — Pengaturan layout, tipografi, dan macro untuk novel HA - Z
+% ============================================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Ukuran kertas novel (A5: 148mm x 210mm) dengan margin nyaman dibaca
+\usepackage[
+  a5paper,
+  top=20mm,
+  bottom=22mm,
+  inner=20mm,
+  outer=16mm
+]{geometry}
+
+% Spasi baris & paragraf gaya novel
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\raggedbottom
+
+% Warna & kotak sederhana
+\usepackage{xcolor}
+\usepackage{framed}
+
+\definecolor{hazaccent}{HTML}{2B4C7E}
+\definecolor{hazmuted}{HTML}{555555}
+\definecolor{outlinenote}{HTML}{7A5C38}
+
+% Header & Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\itshape HA -- Z}
+\fancyhead[RO]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Format judul Bab agar rapi dan bergaya novel
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\centering}
+  {\small\MakeUppercase{\chaptername}\ \thechapter}
+  {0.5em}
+  {\LARGE\bfseries}
+\titlespacing*{\chapter}{0pt}{10pt}{24pt}
+
+% Hyperref (daftar isi bisa diklik di PDF)
+\usepackage[hidelinks]{hyperref}
+
+% ----------------------------------------------------------------------------
+% Macro Khusus Novel HA - Z
+% ----------------------------------------------------------------------------
+
+% Pemisah antar-adegan dalam satu bab
+\newcommand{\scenebreak}{%
+  \par\medskip
+  \begin{center}
+    \textasteriskcentered\quad\textasteriskcentered\quad\textasteriskcentered
+  \end{center}
+  \medskip\par
+}
+
+% Kotak log sistem / notifikasi Ha-Z
+% Contoh pakai:
+% \begin{hazlog}
+%   [Peringatan Sensorik: ...]
+% \end{hazlog}
+\newenvironment{hazlog}{%
+  \def\FrameCommand{\textcolor{hazaccent}{\vrule width 2pt}\hspace{8pt}}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}%
+  \noindent\raggedright\small\ttfamily\color{hazmuted}%
+}{%
+  \endMakeFramed
+}
+
+% Toggle tampilan ringkasan/kerangka bab di PDF
+% Ubah ke \showoutlinefalse di HA-Z.tex jika draf sudah siap cetak
+\newif\ifshowoutline
+\showoutlinetrue
+
+\newcommand{\ringkasanbab}[1]{%
+  \ifshowoutline
+    \begin{quote}
+      \small\color{outlinenote}
+      \noindent\textbf{[Kerangka Bab]} \par\smallskip
+      #1
+    \end{quote}
+    \medskip
+  \fi
+}

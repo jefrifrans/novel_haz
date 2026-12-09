@@ -1,0 +1,68 @@
+% ============================================================================
+% HA-Z.tex — Dokumen Utama Novel "HA - Z"
+% Kompilasi ke PDF menggunakan pdflatex / xelatex / Overleaf
+% ============================================================================
+
+\documentclass[11pt,twoside,openright]{book}
+
+\input{preamble}
+
+% Ubah menjadi \showoutlinefalse jika ingin menyembunyikan kotak kerangka bab
+\showoutlinetrue
+
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% Halaman Judul & Pembuka
+% ----------------------------------------------------------------------------
+\frontmatter
+
+\begin{titlepage}
+  \centering
+  \vspace*{3.5cm}
+  {\Huge\bfseries HA -- Z \par}
+  \vspace{0.8cm}
+  {\large\itshape Bagaimana manusia akan jatuh cinta di masa depan? \par}
+  \vfill
+  {\normalsize Draf Novel \par}
+  \vspace{0.3cm}
+  {\small \today \par}
+\end{titlepage}
+
+% Epigraf / Kutipan Pembuka
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{quote}
+  \centering\itshape
+  ``Jika dalam hitungan detik semua pertanyaan bisa terjawab,\\
+  lantas perlukah manusia saling bertanya satu sama lain?''
+\end{quote}
+\vspace*{\fill}
+\clearpage
+
+\tableofcontents
+
+% ----------------------------------------------------------------------------
+% Isi Novel (Per Bab)
+% ----------------------------------------------------------------------------
+\mainmatter
+
+% Bab yang sudah selesai ditulis: kotak kerangka disembunyikan
+% (blok \ringkasanbab di file bab tetap disimpan sebagai arsip)
+\showoutlinefalse
+\include{chapters/bab01}
+\include{chapters/bab02}
+\include{chapters/bab03}
+\include{chapters/bab04}
+\include{chapters/bab05}
+\include{chapters/bab06}
+\include{chapters/bab07}
+\include{chapters/bab08}
+\include{chapters/bab09}
+\include{chapters/bab10}
+\include{chapters/bab11}
+\include{chapters/bab12}
+\include{chapters/bab13}
+\showoutlinetrue
+
+\end{document}
